@@ -594,7 +594,7 @@ local function updateTpIconVisibility()
         tpFloatingIcon.BorderSizePixel = 0
         tpFloatingIcon.Text = "LOAD"
         tpFloatingIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
-        tpFloatingIcon.Font = Enum.Font.SourceSansBold
+        tpFloatingIcon.Font = Enum.Font.GothamBold
         tpFloatingIcon.TextSize = 16
         tpFloatingIcon.Visible = true
         tpFloatingIcon.ZIndex = 999
@@ -719,7 +719,7 @@ local function updateWallHopIconVisibility()
         wallHopFloatingIcon.BorderSizePixel = 0
         wallHopFloatingIcon.Text = "WH"
         wallHopFloatingIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
-        wallHopFloatingIcon.Font = Enum.Font.SourceSansBold
+        wallHopFloatingIcon.Font = Enum.Font.GothamBold
         wallHopFloatingIcon.TextSize = 16
         wallHopFloatingIcon.Visible = true
         wallHopFloatingIcon.ZIndex = 999
@@ -812,7 +812,7 @@ local function updateInvisIconVisibility()
         invisFloatingIcon.BorderSizePixel = 0
         invisFloatingIcon.Text = "INV"
         invisFloatingIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
-        invisFloatingIcon.Font = Enum.Font.SourceSansBold
+        invisFloatingIcon.Font = Enum.Font.GothamBold
         invisFloatingIcon.TextSize = 12
         invisFloatingIcon.Visible = true
         invisFloatingIcon.ZIndex = 999
@@ -951,7 +951,7 @@ local function updateAimIconVisibility()
         aimFloatingIcon.BorderSizePixel = 0
         aimFloatingIcon.Text = "AIM"
         aimFloatingIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
-        aimFloatingIcon.Font = Enum.Font.SourceSansBold
+        aimFloatingIcon.Font = Enum.Font.GothamBold
         aimFloatingIcon.TextSize = 14
         aimFloatingIcon.Visible = true
         aimFloatingIcon.ZIndex = 1000
@@ -1059,7 +1059,7 @@ local function updateFlyIconVisibility()
             b.BorderSizePixel = 0
             b.Text = text
             b.TextColor3 = Color3.fromRGB(255, 255, 255)
-            b.Font = Enum.Font.SourceSansBold
+            b.Font = Enum.Font.GothamBold
             b.TextSize = 14
             b.ZIndex = 1000
             b.Parent = flyFloatingPanel
@@ -1095,7 +1095,7 @@ local function updateFlyIconVisibility()
         spd.BorderSizePixel = 0
         spd.Text = tostring(math.floor(S.flySpeed or 100))
         spd.TextColor3 = Color3.fromRGB(255, 255, 255)
-        spd.Font = Enum.Font.SourceSansBold
+        spd.Font = Enum.Font.GothamBold
         spd.TextSize = 13
         spd.ZIndex = 1000
         spd.Parent = flyFloatingPanel
@@ -1194,7 +1194,7 @@ local function setupMobileFreecamControls(enabled)
                 btn.BorderSizePixel = 0
                 btn.Text = text
                 btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-                btn.Font = Enum.Font.SourceSansBold
+                btn.Font = Enum.Font.GothamBold
                 btn.TextSize = 16
                 btn.ZIndex = 998
                 btn.Parent = mobileControlGui
@@ -1252,7 +1252,7 @@ local function updateFreecamIconVisibility()
         freecamFloatingIcon.BorderSizePixel = 0
         freecamFloatingIcon.Text = "FC"
         freecamFloatingIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
-        freecamFloatingIcon.Font = Enum.Font.SourceSansBold
+        freecamFloatingIcon.Font = Enum.Font.GothamBold
         freecamFloatingIcon.TextSize = 16
         freecamFloatingIcon.Visible = true
         freecamFloatingIcon.ZIndex = 999
@@ -2184,8 +2184,24 @@ local function getVehicleRoot(seat)
     return seat, model
 end
 
+S._restoreVNoclipParts = function()
+    if S._vNoclipSaved then
+        for part, orig in pairs(S._vNoclipSaved) do
+            if part and part.Parent then
+                pcall(function() part.CanCollide = orig end)
+            end
+        end
+    end
+    S._vNoclipSaved = {}
+    S._vNoclipSeat = nil
+    S._vNoclipParts = nil
+end
+
 createToggle(CatPlayer, "VNoclip", 8, 40, function(s)
-    S.vehicleNoclipActive = s
+    S.vehicleNoclipActive = s and true or false
+    if not S.vehicleNoclipActive then
+        S._restoreVNoclipParts()
+    end
 end)
 
 
@@ -3153,7 +3169,7 @@ local function refreshPlayerDropdown()
         empty.BackgroundTransparency = 1
         empty.Text = "No players found"
         empty.TextColor3 = Color3.fromRGB(140, 140, 145)
-        empty.Font = Enum.Font.SourceSans
+        empty.Font = Enum.Font.Gotham
         empty.TextSize = 12
         empty.ZIndex = 16
         empty.Parent = listFrame
@@ -3169,7 +3185,7 @@ local function refreshPlayerDropdown()
         itemBtn.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
         itemBtn.BorderSizePixel = 0
         itemBtn.Text = "  " .. item
-        itemBtn.Font = Enum.Font.SourceSansBold
+        itemBtn.Font = Enum.Font.GothamBold
         itemBtn.TextSize = 13
         itemBtn.TextXAlignment = Enum.TextXAlignment.Left
         itemBtn.TextTruncate = Enum.TextTruncate.AtEnd
@@ -3878,7 +3894,7 @@ do
     fovColorBtn.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
     fovColorBtn.BorderSizePixel = 0
     fovColorBtn.Text = "FOV Color: White"
-    fovColorBtn.Font = Enum.Font.SourceSansBold
+    fovColorBtn.Font = Enum.Font.GothamBold
     fovColorBtn.TextSize = 12
     fovColorBtn.Parent = CatAim
     addCorner(fovColorBtn, UDim.new(0, 6))
@@ -6238,7 +6254,7 @@ return draw_from_url
     urlLabel.BackgroundTransparency = 1
     urlLabel.Text = "Image URL"
     urlLabel.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
-    urlLabel.Font = Enum.Font.SourceSansBold
+    urlLabel.Font = Enum.Font.GothamBold
     urlLabel.TextSize = 12
     urlLabel.TextXAlignment = Enum.TextXAlignment.Left
     urlLabel.Parent = CatTroll
@@ -6253,7 +6269,7 @@ return draw_from_url
     urlBox.PlaceholderText = "https://example.com/image.png"
     urlBox.PlaceholderColor3 = Color3.fromRGB(140, 140, 140)
     urlBox.Text = ""
-    urlBox.Font = Enum.Font.SourceSans
+    urlBox.Font = Enum.Font.Gotham
     urlBox.TextSize = 12
     urlBox.TextXAlignment = Enum.TextXAlignment.Left
     urlBox.ClearTextOnFocus = false
@@ -6341,7 +6357,7 @@ if CAR_CRASH_PLACES[game.PlaceId] then
     abuseDrop.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
     abuseDrop.BorderSizePixel = 0
     abuseDrop.Text = "Select Player"
-    abuseDrop.Font = Enum.Font.SourceSansBold
+    abuseDrop.Font = Enum.Font.GothamBold
     abuseDrop.TextSize = 12
     abuseDrop.AutoButtonColor = false
     abuseDrop.Parent = CatTroll
@@ -6392,7 +6408,7 @@ if CAR_CRASH_PLACES[game.PlaceId] then
             b.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
             b.BorderSizePixel = 0
             b.Text = "  " .. name
-            b.Font = Enum.Font.SourceSansBold
+            b.Font = Enum.Font.GothamBold
             b.TextSize = 12
             b.TextXAlignment = Enum.TextXAlignment.Left
             b.ZIndex = 21
@@ -6801,7 +6817,7 @@ local function addLayoutOption(label, mode, y)
     b.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
     b.BorderSizePixel = 0
     b.Text = label
-    b.Font = Enum.Font.SourceSansBold
+    b.Font = Enum.Font.GothamBold
     b.TextSize = 12
     b.ZIndex = 26
     b.Parent = layoutList
@@ -6876,7 +6892,7 @@ do
     lbl.BackgroundTransparency = 1
     lbl.Text = "Speed Keybind"
     lbl.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
-    lbl.Font = Enum.Font.SourceSansBold
+    lbl.Font = Enum.Font.GothamBold
     lbl.TextSize = 12
     lbl.TextXAlignment = Enum.TextXAlignment.Left
     lbl.Parent = CatSettings
@@ -6889,7 +6905,7 @@ do
     btn.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
     btn.BorderSizePixel = 0
     btn.Text = "None"
-    btn.Font = Enum.Font.SourceSansBold
+    btn.Font = Enum.Font.GothamBold
     btn.TextSize = 12
     btn.Parent = CatSettings
     addCorner(btn, UDim.new(0, 8))
@@ -6932,7 +6948,7 @@ do
     lbl.BackgroundTransparency = 1
     lbl.Text = "Load Pos Keybind"
     lbl.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
-    lbl.Font = Enum.Font.SourceSansBold
+    lbl.Font = Enum.Font.GothamBold
     lbl.TextSize = 12
     lbl.TextXAlignment = Enum.TextXAlignment.Left
     lbl.Parent = CatSettings
@@ -6945,7 +6961,7 @@ do
     btn.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
     btn.BorderSizePixel = 0
     btn.Text = "None"
-    btn.Font = Enum.Font.SourceSansBold
+    btn.Font = Enum.Font.GothamBold
     btn.TextSize = 12
     btn.Parent = CatSettings
     addCorner(btn, UDim.new(0, 8))
@@ -6994,7 +7010,7 @@ do
         lbl.BackgroundTransparency = 1
         lbl.Text = "Menu Keybind"
         lbl.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
-        lbl.Font = Enum.Font.SourceSansBold
+        lbl.Font = Enum.Font.GothamBold
         lbl.TextSize = 12
         lbl.TextXAlignment = Enum.TextXAlignment.Left
         lbl.Parent = CatSettings
@@ -7006,7 +7022,7 @@ do
         btn.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
         btn.BorderSizePixel = 0
         btn.Text = S.menuKeybindName or "LeftControl"
-        btn.Font = Enum.Font.SourceSansBold
+        btn.Font = Enum.Font.GothamBold
         btn.TextSize = 12
         btn.Parent = CatSettings
         addCorner(btn, UDim.new(0, 8))
@@ -7528,7 +7544,7 @@ local function refreshConfigDropdown(cfgDropBtn, cfgListFrame)
         empty.BackgroundTransparency = 1
         empty.Text = "No configs saved"
         empty.TextColor3 = Color3.fromRGB(140, 140, 145)
-        empty.Font = Enum.Font.SourceSans
+        empty.Font = Enum.Font.Gotham
         empty.TextSize = 12
         empty.ZIndex = 16
         empty.Parent = cfgListFrame
@@ -7543,7 +7559,7 @@ local function refreshConfigDropdown(cfgDropBtn, cfgListFrame)
         itemBtn.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
         itemBtn.BorderSizePixel = 0
         itemBtn.Text = "  " .. name
-        itemBtn.Font = Enum.Font.SourceSansBold
+        itemBtn.Font = Enum.Font.GothamBold
         itemBtn.TextSize = 13
         itemBtn.TextXAlignment = Enum.TextXAlignment.Left
         itemBtn.ZIndex = 16
@@ -7663,7 +7679,7 @@ configNameBox.TextColor3 = Color3.fromRGB(unpack(EngineSettings.Theme.Text1))
 configNameBox.BorderSizePixel = 0
 configNameBox.Text = ""
 configNameBox.PlaceholderText = "Config name (max 10)"
-configNameBox.Font = Enum.Font.SourceSans
+configNameBox.Font = Enum.Font.Gotham
 configNameBox.TextSize = 12
 configNameBox.ClearTextOnFocus = false
 configNameBox.Parent = CatSettings
@@ -8333,7 +8349,7 @@ local function setupESPSystem()
         local billText = Instance.new("TextLabel")
         billText.BackgroundTransparency = 1
         billText.Size = UDim2.new(1, 0, 1, 0)
-        billText.Font = Enum.Font.SourceSansBold
+        billText.Font = Enum.Font.GothamBold
         billText.TextSize = 14
         billText.TextColor3 = Color3.new(1, 1, 1)
         billText.TextStrokeTransparency = 0.4
@@ -8857,44 +8873,86 @@ local function setupPhysicsLoops()
             end
         end
 
--- Vehicle Noclip (cached parts; force every Stepped while seated)
+        -- Vehicle Noclip (keeps wheels/ground contact intact & restores collision on disable)
         if S.vehicleNoclipActive then
             local seat = getOccupiedSeat()
             if seat then
+                local root, model = getVehicleRoot(seat)
                 if S._vNoclipSeat ~= seat then
+                    if S._vNoclipSaved then
+                        for p, orig in pairs(S._vNoclipSaved) do
+                            if p and p.Parent then pcall(function() p.CanCollide = orig end) end
+                        end
+                    end
                     S._vNoclipSeat = seat
+                    S._vNoclipSaved = {}
                     S._vNoclipParts = {}
-                    local _, model = getVehicleRoot(seat)
                     local target = model or seat.Parent
+                    local function registerPart(part)
+                        if not part or not part:IsA("BasePart") then return end
+                        if S._vNoclipSaved[part] ~= nil then return end
+                        local lname = string.lower(part.Name or "")
+                        -- Keep wheels/tires collidable so the car stays on top of the road
+                        if string.find(lname, "wheel", 1, true)
+                            or string.find(lname, "tire", 1, true)
+                            or string.find(lname, "tyre", 1, true) then
+                            return
+                        end
+                        S._vNoclipSaved[part] = part.CanCollide
+                        table.insert(S._vNoclipParts, part)
+                    end
                     if target then
-                        if target:IsA("BasePart") then
-                            table.insert(S._vNoclipParts, target)
-                        end
+                        if target:IsA("BasePart") then registerPart(target) end
                         for _, part in ipairs(target:GetDescendants()) do
-                            if part:IsA("BasePart") then
-                                table.insert(S._vNoclipParts, part)
-                            end
+                            registerPart(part)
                         end
                     end
-                    -- also include seat itself
-                    if seat:IsA("BasePart") then
-                        table.insert(S._vNoclipParts, seat)
-                    end
+                    registerPart(seat)
                 end
                 local parts = S._vNoclipParts
                 if parts then
                     for i = 1, #parts do
                         local part = parts[i]
-                        if part and part.Parent then
+                        if part and part.Parent and part.CanCollide then
                             part.CanCollide = false
                         end
                     end
                 end
+                -- Safety floor check: prevent vehicles without named wheels from falling under the ground
+                if root and root:IsA("BasePart") and not S.vehicleFlyActive then
+                    local vel = root.AssemblyLinearVelocity
+                    if vel.Y < -1 then
+                        local params = RaycastParams.new()
+                        params.FilterType = Enum.RaycastFilterType.Exclude
+                        local ignore = {}
+                        if model then table.insert(ignore, model) end
+                        if LocalPlayer.Character then table.insert(ignore, LocalPlayer.Character) end
+                        params.FilterDescendantsInstances = ignore
+                        local hit = Workspace:Raycast(root.Position + Vector3.new(0, 2, 0), Vector3.new(0, -10, 0), params)
+                        if hit and (root.Position.Y - hit.Position.Y) < 2.2 then
+                            pcall(function()
+                                root.AssemblyLinearVelocity = Vector3.new(vel.X, 0, vel.Z)
+                            end)
+                        end
+                    end
+                end
             else
+                if S._vNoclipSaved then
+                    for p, orig in pairs(S._vNoclipSaved) do
+                        if p and p.Parent then pcall(function() p.CanCollide = orig end) end
+                    end
+                    S._vNoclipSaved = {}
+                end
                 S._vNoclipSeat = nil
                 S._vNoclipParts = nil
             end
-        else
+        elseif S._vNoclipSeat or (S._vNoclipSaved and next(S._vNoclipSaved) ~= nil) then
+            if S._vNoclipSaved then
+                for p, orig in pairs(S._vNoclipSaved) do
+                    if p and p.Parent then pcall(function() p.CanCollide = orig end) end
+                end
+                S._vNoclipSaved = {}
+            end
             S._vNoclipSeat = nil
             S._vNoclipParts = nil
         end
